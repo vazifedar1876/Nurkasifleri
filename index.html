@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nur Kaşifleri</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Arka Plan -->
+    <div class="bg-layer">
+        <div id="bg-wrapper"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Ses Dosyaları -->
+    <audio id="sfx-click" src="click.MP3" preload="auto"></audio>
+    <audio id="sfx-correct" src="correct.MP3" preload="auto"></audio>
+    <audio id="sfx-wrong" src="wrong.MP3" preload="auto"></audio>
+    <audio id="sfx-finish" src="finish.MP3" preload="auto"></audio>
+    <audio id="bg-music" src="bg_music.mp3" loop preload="auto"></audio>
+
+    <!-- Muavin Asistan -->
+    <div id="muavin-wrapper">
+        <div class="bubble" id="muavin-txt">...</div>
+        <img id="muavin-img" src="" alt="Muavin">
+        <div class="muavin-tag">
+            <span id="muavin-name-tag">Muavin</span>
+        </div>
+    </div>
+    
+    <!-- İşaret Parmağı -->
+    <div class="pointer-hand" id="hand">👈</div>
+
+    <!-- GİRİŞ EKRANI -->
+    <section id="scr-login" class="active">
+        <div class="glass-panel">
+            <h1 id="lbl-title">Nur Kaşifleri</h1>
+            <p class="subtitle" id="lbl-subtitle">İlim Yolculuğu</p>
+            
+            <input type="text" id="inp-name" placeholder="İsminizi girin" autocomplete="off">
+            <button class="btn-main" onclick="UI.handleLogin()">BİSMİLLAH</button>
+            
+            <div class="login-footer">
+                <button class="btn-text" onclick="UI.navigate('scr-users')">Kullanıcı Değiştir</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÜ EKRANI -->
+    <section id="scr-menu">
+        <div class="menu-header">
+            <img id="menu-avatar" src="" class="menu-avatar">
+            <div class="menu-user-info">
+                <div class="menu-greeting">Hoş geldin,</div>
+                <div id="menu-name" class="menu-username">Misafir</div>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" onclick="UI.navigate('scr-map')">
+                <span class="menu-icon">🚀</span>
+                <div class="menu-label">OYNA</div>
+            </div>
+            <div class="menu-card" onclick="UI.navigate('scr-profile')">
+                <span class="menu-icon">👤</span>
+                <div class="menu-label">PROFİL</div>
+            </div>
+            <div class="menu-card" onclick="UI.navigate('scr-leaderboard')">
+                <span class="menu-icon">🏆</span>
+                <div class="menu-label">LİDERLER</div>
+            </div>
+            <div class="menu-card" onclick="UI.navigate('scr-settings')">
+                <span class="menu-icon">⚙️</span>
+                <div class="menu-label">AYARLAR</div>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="Auth.logout(); UI.navigate('scr-login')">Çıkış</button>
+    </section>
+
+    <!-- HARİTA EKRANI -->
+    <section id="scr-map">
+        <button class="back-btn" onclick="UI.navigate('scr-menu')">⬅ Menü</button>
+        <h2 class="screen-title">Yol Haritası</h2>
+        <div class="map-scroll" id="level-list"></div>
+    </section>
+
+    <!-- OYUN EKRANI -->
+    <section id="scr-game">
+        <button class="back-btn" onclick="GameEngine.quitLevel()">⬅ Çık</button>
+        
+        <div class="game-info">
+            <span id="game-lvl" class="game-level">Level 1</span>
+            <span id="game-score" class="game-score">0 Puan</span>
+        </div>
+        
+        <div class="timer-track">
+            <div id="timer-bar" class="timer-bar"></div>
+        </div>
+
+        <div class="glass-panel question-panel">
+            <div class="question-box" id="q-text">Soru yükleniyor...</div>
+        </div>
+
+        <div class="options-list" id="opt-container"></div>
+        
+        <button id="btn-hint" class="hint-btn" onclick="GameEngine.showHint()">
+            💡 İpucu
+        </button>
+    </section>
+
+    <!-- PROFİL EKRANI -->
+    <section id="scr-profile">
+        <button class="back-btn" onclick="UI.navigate('scr-menu')">⬅ Menü</button>
+        
+        <div class="glass-panel">
+            <h2>Profilim</h2>
+            
+            <div class="profile-header">
+                <img id="prof-avatar" src="" class="profile-avatar">
+                <div id="prof-name" class="profile-name">Kullanıcı</div>
+            </div>
+            
+            <div class="avatar-grid" id="avatar-list"></div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div id="prof-score" class="stat-value">0</div>
+                    <div class="stat-label">Toplam Puan</div>
+                </div>
+                <div class="stat-box">
+                    <div id="prof-lvl" class="stat-value">0</div>
+                    <div class="stat-label">Level</div>
+                </div>
+                <div class="stat-box">
+                    <div id="prof-accuracy" class="stat-value">0%</div>
+                    <div class="stat-label">Başarı</div>
+                </div>
+                <div class="stat-box">
+                    <div id="prof-total-q" class="stat-value">0</div>
+                    <div class="stat-label">Soru</div>
+                </div>
+            </div>
+            
+            <div class="achievements-section">
+                <h3>Başarılar</h3>
+                <div id="achievements-list"></div>
+            </div>
+            
+            <button class="btn-danger" onclick="if(confirm('İlerleme silinecek!')) Auth.resetProgress(); UI.renderProfile();">
+                🗑️ İlerlemeyi Sıfırla
+            </button>
+        </div>
+    </section>
+
+    <!-- LİDERLİK EKRANI -->
+    <section id="scr-leaderboard">
+        <button class="back-btn" onclick="UI.navigate('scr-menu')">⬅ Menü</button>
+        
+        <div class="glass-panel">
+            <h2>🏆 Liderlik Tablosu</h2>
+            <div id="leaderboard-list"></div>
+        </div>
+    </section>
+
+    <!-- AYARLAR EKRANI -->
+    <section id="scr-settings">
+        <button class="back-btn" onclick="UI.navigate('scr-menu')">⬅ Menü</button>
+        
+        <div class="glass-panel">
+            <h2>Ayarlar</h2>
+            
+            <div class="settings-section">
+                <label>Müzik Seviyesi</label>
+                <input type="range" min="0" max="100" value="30" 
+                       onchange="GameEngine.setMusicVolume(this.value)">
+            </div>
+            
+            <div class="settings-section">
+                <label>Ses Efektleri</label>
+                <input type="range" min="0" max="100" value="50" 
+                       onchange="Audio.setSfxVolume(this.value/100)">
+            </div>
+            
+            <button class="btn-main" onclick="window.open('editor.html', '_blank')">
+                🛠️ EDİTÖRÜ AÇ
+            </button>
+            
+            <p class="settings-note">
+                Editörden tüm oyun içeriğini özelleştirebilirsin.
+            </p>
+        </div>
+    </section>
+
+    <!-- KULLANICILAR EKRANI -->
+    <section id="scr-users">
+        <button class="back-btn" onclick="UI.navigate('scr-login')">⬅ Geri</button>
+        
+        <div class="glass-panel">
+            <h2>Kullanıcılar</h2>
+            <div id="users-list"></div>
+        </div>
+    </section>
+
+    <!-- JavaScript Dosyaları -->
+    <script src="js/config.js"></script>
+    <script src="js/default-questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/muavin.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    
+    <script>
+        // Ana Başlatma
+        window.onload = function() {
+            // Sistemleri başlat
+            GameEngine.init();
+            Muavin.init();
+            Audio.init();
+            
+            // Kullanıcı kontrolü
+            if (Auth.init()) {
+                UI.navigate('scr-menu');
+                Muavin.welcome();
+            } else {
+                UI.navigate('scr-login');
+                setTimeout(() => {
+                    Muavin.say("Hoş geldin! İsmini yaz ve başla.");
+                    Muavin.pointAt('inp-name', 'Buraya ismini yaz! ✍️');
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+</html>

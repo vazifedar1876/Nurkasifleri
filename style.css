@@ -1,0 +1,1013 @@
+/* ==============================================
+   NUR KAŞİFLERİ - ANA STYLESHEET v2.0
+   ============================================== */
+
+:root {
+    --primary: #FFD700;
+    --secondary: #1a2a6c;
+    --accent: #e74c3c;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --text-main: #ffffff;
+    --font-head: 'Amiri', serif;
+    --font-body: 'Poppins', sans-serif;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-dark: rgba(0, 0, 0, 0.3);
+    --border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background: #000;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+}
+
+/* Arka Plan Sistemi */
+.bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#bg-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+/* Ekran Yönetimi */
+section {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    animation: fadeIn 0.4s ease;
+}
+
+section.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cam Paneller */
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 95%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+/* Tipografi */
+h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--primary);
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Input */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--glass-dark);
+    color: white;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--glass);
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+}
+
+/* Butonlar */
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.3s;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+.btn-main {
+    background: linear-gradient(135deg, var(--primary) 0%, #FFA500 100%);
+    color: #000;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+}
+
+.btn-main:active {
+    transform: scale(0.95);
+}
+
+.btn-secondary {
+    background: var(--glass);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 12px;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.btn-text {
+    background: none;
+    color: var(--primary);
+    padding: 10px;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+}
+
+.back-btn:hover {
+    background: var(--primary);
+    color: #000;
+}
+
+/* Login Ekranı */
+#scr-login .glass-panel {
+    text-align: center;
+}
+
+.login-footer {
+    margin-top: 1rem;
+}
+
+/* Menü Ekranı */
+.menu-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 3rem;
+    background: var(--glass);
+    padding: 15px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+}
+
+.menu-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    background: white;
+}
+
+.menu-user-info {
+    text-align: left;
+}
+
+.menu-greeting {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.menu-username {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.menu-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 30px 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.menu-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.menu-icon {
+    font-size: 3rem;
+}
+
+.menu-label {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.logout-btn {
+    margin-top: 2rem;
+    background: var(--glass);
+    color: white;
+    padding: 10px 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.logout-btn:hover {
+    background: var(--danger);
+}
+
+/* Harita Ekranı */
+.screen-title {
+    margin-top: 60px;
+    margin-bottom: 30px;
+}
+
+.map-scroll {
+    width: 100%;
+    max-width: 600px;
+    height: 60vh;
+    overflow-y: auto;
+    padding: 20px;
+    scroll-behavior: smooth;
+}
+
+.map-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.map-scroll::-webkit-scrollbar-track {
+    background: var(--glass);
+    border-radius: 4px;
+}
+
+.map-scroll::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+.level-node {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    position: relative;
+    transition: all 0.4s;
+    border: 4px solid transparent;
+}
+
+.level-node::after {
+    content: '';
+    position: absolute;
+    height: 60px;
+    width: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    bottom: -64px;
+    z-index: -1;
+}
+
+.level-node:last-child::after {
+    display: none;
+}
+
+.level-num {
+    font-size: 2rem;
+}
+
+.level-info {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.lvl-locked {
+    background: #2c3e50;
+    color: #7f8c8d;
+    border-color: #34495e;
+    pointer-events: none;
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.lvl-active {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 40px var(--primary);
+    transform: scale(1.15);
+    animation: pulse 2s infinite;
+    cursor: pointer;
+}
+
+.lvl-done {
+    background: var(--success);
+    color: white;
+    border-color: white;
+    cursor: pointer;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 20px var(--primary);
+    }
+    50% {
+        box-shadow: 0 0 40px var(--primary), 0 0 60px var(--primary);
+    }
+}
+
+/* Oyun Ekranı */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.game-level {
+    color: var(--primary);
+}
+
+.game-score {
+    color: var(--success);
+}
+
+.timer-track {
+    width: 100%;
+    max-width: 600px;
+    height: 10px;
+    background: var(--glass);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--success), var(--warning), var(--danger));
+    transition: width 1s linear;
+}
+
+.question-panel {
+    padding: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.question-box {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.opt-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #2c3e50;
+    padding: 20px 25px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    text-align: left;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.opt-btn:hover {
+    transform: translateX(10px);
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.opt-correct {
+    background: var(--success) !important;
+    color: white !important;
+    transform: translateX(10px) scale(1.02);
+}
+
+.opt-wrong {
+    background: var(--danger) !important;
+    color: white !important;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.hint-btn {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background: var(--warning);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+}
+
+.hint-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Profil Ekranı */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    background: white;
+}
+
+.profile-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.avatar-grid {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.avatar-item {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.avatar-item:hover {
+    opacity: 0.9;
+    transform: scale(1.1);
+}
+
+.avatar-item.active {
+    opacity: 1;
+    border-color: var(--primary);
+    transform: scale(1.2);
+    box-shadow: 0 0 20px var(--primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background: var(--glass);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* Achievements */
+.achievements-section {
+    margin: 30px 0;
+}
+
+.achievements-section h3 {
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+#achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--glass);
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.achievement-item.unlocked {
+    border-color: var(--primary);
+}
+
+.achievement-item.locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.ach-icon {
+    font-size: 2.5rem;
+}
+
+.ach-details {
+    flex: 1;
+    text-align: left;
+}
+
+.ach-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.ach-desc {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.ach-points {
+    font-size: 0.85rem;
+    color: var(--success);
+    margin-top: 5px;
+}
+
+/* Liderlik Tablosu */
+#leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.leader-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--glass);
+    padding: 15px;
+    border-radius: 16px;
+    transition: all 0.3s;
+}
+
+.leader-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.leader-rank {
+    font-size: 1.5rem;
+    font-weight: 700;
+    width: 40px;
+    text-align: center;
+}
+
+.leader-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    background: white;
+}
+
+.leader-info {
+    flex: 1;
+    text-align: left;
+}
+
+.leader-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.leader-stats {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Kullanıcılar */
+#users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--glass);
+    padding: 15px;
+    border-radius: 16px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--primary);
+}
+
+.user-info {
+    flex: 1;
+    text-align: left;
+}
+
+.user-name {
+    font-weight: 700;
+}
+
+.user-stats {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.user-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-sm {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    background: var(--glass);
+    color: white;
+    border: 1px solid var(--border);
+}
+
+.btn-sm:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Muavin Asistan */
+#muavin-wrapper {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+#muavin-img {
+    width: 120px;
+    height: auto;
+    filter: drop-shadow(0 5px 20px rgba(0, 0, 0, 0.5));
+    animation: floatAnim 4s infinite ease-in-out;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#muavin-img:hover {
+    transform: scale(1.1);
+}
+
+@keyframes floatAnim {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+.bubble {
+    background: white;
+    color: #2c3e50;
+    padding: 15px 25px;
+    border-radius: 20px 20px 5px 20px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    max-width: 280px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: right;
+    font-weight: 600;
+    pointer-events: auto;
+}
+
+.bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.muavin-tag {
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--primary);
+    padding: 5px 15px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    border: 1px solid var(--primary);
+    margin-top: 10px;
+}
+
+/* İşaret Parmağı */
+.pointer-hand {
+    position: absolute;
+    font-size: 3.5rem;
+    z-index: 2000;
+    display: none;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    pointer-events: none;
+}
+
+.pointer-hand.active {
+    display: block;
+    animation: pointMove 0.8s infinite alternate;
+}
+
+@keyframes pointMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-20px);
+    }
+}
+
+/* Achievement Bildirim */
+.achievement-notification {
+    position: fixed;
+    top: 100px;
+    right: -400px;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: right 0.5s;
+    z-index: 9999;
+    min-width: 300px;
+}
+
+.achievement-notification.show {
+    right: 30px;
+}
+
+.notif-icon {
+    font-size: 3rem;
+}
+
+.notif-content {
+    flex: 1;
+}
+
+.notif-title {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+}
+
+.notif-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.notif-points {
+    font-size: 0.9rem;
+    color: var(--success);
+    margin-top: 5px;
+}
+
+/* Ayarlar */
+.settings-section {
+    margin: 20px 0;
+}
+
+.settings-section label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.settings-note {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-info {
+        font-size: 1rem;
+    }
+
+    .question-box {
+        font-size: 1.1rem;
+    }
+
+    .opt-btn {
+        font-size: 1rem;
+        padding: 15px 20px;
+    }
+
+    #muavin-wrapper {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    #muavin-img {
+        width: 100px;
+    }
+}

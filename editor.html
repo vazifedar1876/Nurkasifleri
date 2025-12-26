@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nur Kaşifleri - Editör</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="editor-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="editor-body">
+
+    <!-- Sidebar -->
+    <div class="editor-sidebar">
+        <div class="editor-logo">
+            <h2>🛠️ EDITÖR</h2>
+            <p>v2.0</p>
+        </div>
+        
+        <nav class="editor-nav">
+            <div class="nav-item active" onclick="Editor.switchTab('questions')">
+                <span>❓</span> Sorular
+            </div>
+            <div class="nav-item" onclick="Editor.switchTab('users')">
+                <span>👥</span> Kullanıcılar
+            </div>
+            <div class="nav-item" onclick="Editor.switchTab('settings')">
+                <span>⚙️</span> Ayarlar
+            </div>
+            <div class="nav-item" onclick="Editor.switchTab('stats')">
+                <span>📊</span> İstatistikler
+            </div>
+            <div class="nav-item" onclick="Editor.switchTab('backup')">
+                <span>💾</span> Yedekleme
+            </div>
+        </nav>
+        
+        <div class="editor-footer">
+            <button class="btn-secondary" onclick="window.open('index.html', '_blank')">
+                🎮 Oyuna Dön
+            </button>
+        </div>
+    </div>
+
+    <!-- Ana İçerik -->
+    <div class="editor-content">
+        
+        <!-- SORULAR PANEL -->
+        <div id="panel-questions" class="editor-panel">
+            <div class="panel-header">
+                <h1>Soru Bankası</h1>
+                <div class="panel-actions">
+                    <button class="btn-main" onclick="Editor.newQuestion()">
+                        + Yeni Soru
+                    </button>
+                    <button class="btn-secondary" onclick="Editor.bulkExport()">
+                        📥 Dışa Aktar
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('bulk-import-file').click()">
+                        📤 İçe Aktar
+                    </button>
+                    <input type="file" id="bulk-import-file" accept=".json" 
+                           style="display:none" onchange="Editor.bulkImport()">
+                </div>
+            </div>
+            
+            <div id="questions-list"></div>
+        </div>
+
+        <!-- KULLANICILAR PANEL -->
+        <div id="panel-users" class="editor-panel" style="display:none;">
+            <div class="panel-header">
+                <h1>Kullanıcı Yönetimi</h1>
+            </div>
+            
+            <div id="users-management-list"></div>
+        </div>
+
+        <!-- AYARLAR PANEL -->
+        <div id="panel-settings" class="editor-panel" style="display:none;">
+            <div class="panel-header">
+                <h1>Oyun Ayarları</h1>
+                <button class="btn-main" onclick="Editor.saveSettings()">
+                    💾 Kaydet
+                </button>
+            </div>
+            
+            <div class="settings-form">
+                <div class="form-section">
+                    <h3>📝 Genel Bilgiler</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Oyun Başlığı</label>
+                            <input type="text" id="set-title">
+                        </div>
+                        <div class="form-group">
+                            <label>Alt Başlık</label>
+                            <input type="text" id="set-subtitle">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>🎨 Tema</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ana Renk</label>
+                            <input type="color" id="set-primary">
+                        </div>
+                        <div class="form-group">
+                            <label>Arka Plan Tipi</label>
+                            <select id="set-bg-type">
+                                <option value="video">Video</option>
+                                <option value="image">Resim</option>
+                                <option value="gradient">Gradient</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Arka Plan URL</label>
+                        <input type="text" id="set-bg-url" placeholder="background.mp4">
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>🤖 Muavin Asistan</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Asistan Adı</label>
+                            <input type="text" id="set-muavin-name">
+                        </div>
+                        <div class="form-group">
+                            <label>Avatar URL</label>
+                            <input type="text" id="set-muavin-avatar">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Karşılama Mesajı</label>
+                        <textarea id="set-muavin-welcome" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Doğru Cevap Mesajı</label>
+                        <textarea id="set-muavin-correct" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Yanlış Cevap Mesajı</label>
+                        <textarea id="set-muavin-wrong" rows="2"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>🎮 Oyun Mekanikleri</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Soru Süresi (saniye)</label>
+                            <input type="number" id="set-time" min="10" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label>Geçiş Yüzdesi (%)</label>
+                            <input type="number" id="set-pass-percent" min="0" max="100">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Doğru Cevap Puanı</label>
+                        <input type="number" id="set-points" min="1" max="100">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- İSTATİSTİKLER PANEL -->
+        <div id="panel-stats" class="editor-panel" style="display:none;">
+            <div class="panel-header">
+                <h1>İstatistikler</h1>
+            </div>
+            
+            <div id="stats-panel"></div>
+        </div>
+
+        <!-- YEDEKLEME PANEL -->
+        <div id="panel-backup" class="editor-panel" style="display:none;">
+            <div class="panel-header">
+                <h1>Veri Yedekleme</h1>
+            </div>
+            
+            <div class="backup-panel">
+                <div class="backup-section">
+                    <h3>💾 Yedek Oluştur</h3>
+                    <p>Tüm oyun verilerinizi JSON formatında indirin.</p>
+                    <button class="btn-main" onclick="Editor.exportBackup()">
+                        Yedek İndir
+                    </button>
+                </div>
+                
+                <div class="backup-section">
+                    <h3>📤 Yedek Yükle</h3>
+                    <p>Önceden oluşturulmuş yedeği geri yükleyin.</p>
+                    <p class="warning">⚠️ Mevcut veriler silinecektir!</p>
+                    <input type="file" id="backup-import-file" accept=".json">
+                    <button class="btn-warning" onclick="Editor.importBackup()">
+                        Yedek Yükle
+                    </button>
+                </div>
+                
+                <div class="backup-section danger-zone">
+                    <h3>⚠️ Tehlikeli Bölge</h3>
+                    <p>Tüm verileri sil ve fabrika ayarlarına dön.</p>
+                    <button class="btn-danger" onclick="Editor.resetFactory()">
+                        Fabrika Ayarlarına Dön
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SORU DÜZENLEME MODAL -->
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Soru Düzenle/Ekle</h2>
+                <button class="modal-close" onclick="Editor.hideQuestionModal()">✕</button>
+            </div>
+            
+            <form id="question-form" class="modal-body">
+                <div class="form-group">
+                    <label>Soru Metni *</label>
+                    <textarea id="q-text" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="q-category">
+                            <option value="risale">Risale-i Nur</option>
+                            <option value="siyer">Siyer</option>
+                            <option value="fıkıh">Fıkıh</option>
+                            <option value="akaid">Akaid</option>
+                            <option value="ahlak">Ahlak</option>
+                            <option value="tefsir">Tefsir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Level</label>
+                        <input type="number" id="q-level" min="1" max="10" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Zorluk</label>
+                        <select id="q-difficulty">
+                            <option value="easy">Kolay</option>
+                            <option value="medium">Orta</option>
+                            <option value="hard">Zor</option>
+                            <option value="expert">Uzman</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Şıklar *</label>
+                    <div class="options-grid">
+                        <input type="text" id="q-opt-0" placeholder="A şıkkı" required>
+                        <input type="text" id="q-opt-1" placeholder="B şıkkı" required>
+                        <input type="text" id="q-opt-2" placeholder="C şıkkı" required>
+                        <input type="text" id="q-opt-3" placeholder="D şıkkı" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Doğru Cevap *</label>
+                    <select id="q-answer" required>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>İpuçları (Her satıra bir ipucu)</label>
+                    <textarea id="q-hints" rows="3" placeholder="İlk ipucu&#10;İkinci ipucu"></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="submit" class="btn-main">💾 Kaydet</button>
+                    <button type="button" class="btn-secondary" onclick="Editor.hideQuestionModal()">
+                        İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/default-questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/editor.js"></script>
+    
+    <script>
+        window.onload = function() {
+            Editor.init();
+        };
+    </script>
+</body>
+</html>
